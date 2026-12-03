@@ -15,49 +15,38 @@ export default function AboutPage() {
   return (
     <div className="shell">
       <header className="border-b border-line/[0.08] pb-12 pt-16 sm:pt-20">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-end lg:gap-16">
-          <div>
-            <div className="flex items-center gap-3">
-              <span className="label text-accent">About</span>
-              <span className="h-px w-8 bg-accent/40" aria-hidden="true" />
-              <span className="label">{site.location}</span>
-            </div>
-            <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.2rem,5.5vw,3.6rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink">
-              I care about what happens after the notebook.
+        <div className="flex items-center gap-3">
+          <span className="label text-accent">About</span>
+          <span className="h-px w-8 bg-accent/40" aria-hidden="true" />
+          <span className="label">{site.location}</span>
+        </div>
+
+        <div className="mt-8 flex items-center gap-5 sm:items-center sm:gap-8">
+          <Image
+            src="/images/avatar.jpg"
+            alt="Sanjay Sivaramakrishnan M"
+            width={480}
+            height={480}
+            priority
+            sizes="112px"
+            className="h-20 w-20 shrink-0 rounded-full border border-line/[0.12] object-cover sm:h-28 sm:w-28"
+          />
+          <div className="min-w-0">
+            <h1 className="font-display text-[clamp(1.6rem,4vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
+              Sanjay Sivaramakrishnan M
             </h1>
-            <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-muted">
-              Final-year B.E. AI &amp; ML at Saveetha Engineering College. I build the parts
-              around the model — serving, retrieval, evaluation, and the interface that makes
-              it usable.
+            <p className="mt-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-accent">
+              AI/ML Engineer
+            </p>
+            <p className="mt-1 text-sm text-muted">
+              Final-year B.E. AI &amp; ML, Saveetha Engineering College · Chennai
+            </p>
+            <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-muted">
+              I&apos;m a final-year AI &amp; ML student who cares about what happens after the
+              notebook — serving, retrieval, evaluation, and the interface that makes a model
+              actually usable.
             </p>
           </div>
-
-          <Reveal delay={0.05}>
-            <figure className="mx-auto w-full max-w-[280px] lg:mx-0 lg:max-w-none">
-              <div className="relative overflow-hidden rounded-xl border border-line/[0.1] bg-surface">
-                <Image
-                  src="/images/portrait.jpg"
-                  alt="Sanjay Sivaramakrishnan M"
-                  width={880}
-                  height={1100}
-                  priority
-                  sizes="(min-width: 1024px) 300px, 280px"
-                  className="h-auto w-full object-cover"
-                />
-                <span
-                  className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-white/[0.06]"
-                  aria-hidden="true"
-                />
-              </div>
-              <figcaption className="mt-3 flex items-center justify-between gap-3 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-faint">
-                <span>{site.role}</span>
-                <span className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                  Available
-                </span>
-              </figcaption>
-            </figure>
-          </Reveal>
         </div>
       </header>
 
