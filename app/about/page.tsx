@@ -25,11 +25,11 @@ export default function AboutPage() {
           <Image
             src="/images/avatar.jpg"
             alt="Sanjay Sivaramakrishnan M"
-            width={480}
-            height={480}
+            width={600}
+            height={600}
             priority
-            sizes="112px"
-            className="h-20 w-20 shrink-0 rounded-full border border-line/[0.12] object-cover sm:h-28 sm:w-28"
+            sizes="(min-width: 640px) 160px, 112px"
+            className="h-28 w-28 shrink-0 rounded-full border border-line/[0.12] object-cover sm:h-40 sm:w-40"
           />
           <div className="min-w-0">
             <h1 className="font-display text-[clamp(1.6rem,4vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
