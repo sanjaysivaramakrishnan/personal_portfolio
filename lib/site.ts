@@ -1,3 +1,31 @@
+/**
+ * Resolve the canonical site URL without ever throwing.
+ *
+ * Order: explicit NEXT_PUBLIC_SITE_URL, then Vercel's own system variables,
+ * then localhost for local builds. Values that are empty or not parseable as
+ * a URL (e.g. the literal placeholder `https://<your-project>.vercel.app`)
+ * are skipped, because a bad value used to crash `new URL()` during
+ * `metadataBase` collection and fail the whole build.
+ */
+function resolveSiteUrl(): string {
+  const candidates = [
+    process.env.NEXT_PUBLIC_SITE_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+    process.env.VERCEL_URL,
+  ];
+  for (const candidate of candidates) {
+    const value = candidate?.trim();
+    if (!value) continue;
+    const withProtocol = /^https?:\/\//i.test(value) ? value : `https://${value}`;
+    try {
+      return new URL(withProtocol).origin;
+    } catch {
+      // Not a usable URL; fall through to the next candidate.
+    }
+  }
+  return "http://localhost:3000";
+}
+
 export const site = {
   name: "Sanjay Sivaramakrishnan M",
   shortName: "Sanjay S.",
@@ -11,7 +39,7 @@ export const site = {
   availability: "Open to AI/ML internships and new-grad roles",
   email: "sanjaysridhar987@gmail.com",
   phone: "+91 93612 78041",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sanjay-portfolio.vercel.app",
+  siteUrl: resolveSiteUrl(),
   github: "https://github.com/sanjaysivaramakrishnan",
   linkedin:
     "https://www.linkedin.com/in/sanjay-sivaramakrishnan-m-b4509a291/",
